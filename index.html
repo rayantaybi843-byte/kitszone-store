@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KitsZone Pro ⚽</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
+
+header{
+background:#00c853;
+padding:15px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.banner{
+text-align:center;
+padding:30px;
+background:linear-gradient(to right,#000,#1b5e20);
+}
+
+.intro-box{
+background:#263238;
+padding:18px;
+margin:15px;
+border-radius:12px;
+text-align:right;
+direction:rtl;
+}
+
+.btn{
+background:#00c853;
+border:none;
+padding:10px 15px;
+margin:5px;
+cursor:pointer;
+border-radius:8px;
+font-weight:bold;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.card{
+background:#1c1c1c;
+padding:15px;
+border-radius:12px;
+text-align:center;
+}
+
+.price{color:#00e676;font-weight:bold;}
+
+.cart{
+position:fixed;
+top:10px;
+right:10px;
+background:#000;
+padding:10px;
+border:1px solid #00c853;
+border-radius:10px;
+width:220px;
+max-height:300px;
+overflow:auto;
+}
+
+.cart h3{margin-top:0;color:#00c853;}
+
+input{
+width:90%;
+padding:8px;
+margin-top:5px;
+border-radius:6px;
+border:none;
+}
+
+.checkout{
+background:#00c853;
+color:black;
+padding:8px;
+border:none;
+width:100%;
+margin-top:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.remove{
+background:red;
+color:white;
+border:none;
+padding:3px 6px;
+margin-left:5px;
+cursor:pointer;
+border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>⚽ KitsZone Pro – متجر أطقم كرة القدم</header>
+
+<div class="banner">
+<h2>🔥 أفضل أطقم كرة القدم بأحسن جودة وأرخص سعر</h2>
+</div>
+
+<div class="intro-box">
+مرحباً بكم في <b>KitsZone Pro</b> 🏆<br>
+متخصصون في بيع <b>أطقم كرة القدم</b> عالية الجودة مع إمكانية التوصيل لجميع مدن المغرب والدفع عند الاستلام.<br>
+اختر منتجك، أدخِل رقم الهاتف، واضغط على زر "إتمام الطلب" وسيتم تحويلك مباشرة للواتساب لإكمال الطلب بسهولة!
+</div>
+
+<!-- CART -->
+<div class="cart">
+<h3>🛒 السلة</h3>
+<div id="cartItems"></div>
+<p>المجموع: <span id="total">0</span> درهم</p>
+
+<input id="phone" placeholder="رقم الهاتف">
+<button class="checkout" onclick="checkout()">إتمام الطلب</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container">
+
+<div class="card">
+<h3>طقم ريال مدريد</h3>
+<p class="price">249 درهم</p>
+<button class="btn" onclick="add('طقم ريال مدريد',249)">أضف للسلة</button>
+</div>
+
+<div class="card">
+<h3>طقم برشلونة</h3>
+<p class="price">239 درهم</p>
+<button class="btn" onclick="add('طقم برشلونة',239)">أضف للسلة</button>
+</div>
+
+<div class="card">
+<h3>طقم المغرب 🇲🇦</h3>
+<p class="price">199 درهم</p>
+<button class="btn" onclick="add('طقم المغرب',199)">أضف للسلة</button>
+</div>
+
+<div class="card">
+<h3>حذاء كرة قدم</h3>
+<p class="price">299 درهم</p>
+<button class="btn" onclick="add('حذاء كرة قدم',299)">أضف للسلة</button>
+</div>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function save(){
+localStorage.setItem("cart", JSON.stringify(cart));
+render();
+}
+
+function add(name, price){
+cart.push({name,price});
+save();
+}
+
+function removeItem(index){
+cart.splice(index,1);
+save();
+}
+
+function render(){
+let html = "";
+let total = 0;
+
+cart.forEach((item,i)=>{
+html += `
+<p>
+${item.name} - ${item.price} درهم
+<button class="remove" onclick="removeItem(${i})">X</button>
+</p>`;
+total += item.price;
+});
+
+document.getElementById("cartItems").innerHTML = html;
+document.getElementById("total").innerText = total;
+}
+
+function checkout(){
+let phone = document.getElementById("phone").value;
+if(cart.length == 0){
+alert("السلة فارغة");
+return;
+}
+if(phone == ""){
+alert("أدخل رقم الهاتف");
+return;
+}
+
+let msg = "طلب جديد:%0A";
+cart.forEach(i=>{
+msg += `- ${i.name} : ${i.price} درهم%0A`;
+});
+msg += "المجموع: " + document.getElementById("total").innerText;
+
+window.open(`https://wa.me/212694399182?text=${msg}","_blank");
+}
+
+render();
+
+</script>
+
+</body>
+</html>
